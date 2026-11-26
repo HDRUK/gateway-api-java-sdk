@@ -15,7 +15,7 @@ package uk.ac.hdruk.gatewayapi.api;
 
 import uk.ac.hdruk.gatewayapi.ApiException;
 import uk.ac.hdruk.gatewayapi.model.CreateApplications500Response;
-import uk.ac.hdruk.gatewayapi.model.CreateWidget201Response;
+import uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilter201Response;
 import uk.ac.hdruk.gatewayapi.model.CreateWidget400Response;
 import uk.ac.hdruk.gatewayapi.model.CreateWidgetRequest;
 import uk.ac.hdruk.gatewayapi.model.DeleteApplications200Response;
@@ -57,7 +57,7 @@ public class WidgetsApiTest {
     public void createWidgetTest() throws ApiException {
         Integer teamId = null;
         CreateWidgetRequest createWidgetRequest = null;
-        CreateWidget201Response response = api.createWidget(teamId, createWidgetRequest);
+        CreateCancerTypeFilter201Response response = api.createWidget(teamId, createWidgetRequest);
         // TODO: test validations
     }
 

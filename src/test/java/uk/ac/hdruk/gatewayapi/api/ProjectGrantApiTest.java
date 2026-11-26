@@ -15,7 +15,9 @@ package uk.ac.hdruk.gatewayapi.api;
 
 import uk.ac.hdruk.gatewayapi.ApiException;
 import uk.ac.hdruk.gatewayapi.model.CountUniqueFieldsCollections200Response;
+import uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilter201Response;
 import uk.ac.hdruk.gatewayapi.model.CreateProjectGrant201Response;
+import uk.ac.hdruk.gatewayapi.model.DeleteApplications200Response;
 import uk.ac.hdruk.gatewayapi.model.FetchAllProjectGrants200Response;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -43,6 +45,20 @@ public class ProjectGrantApiTest {
     @Test
     public void createProjectGrantTest() throws ApiException {
         CreateProjectGrant201Response response = api.createProjectGrant();
+        // TODO: test validations
+    }
+
+    /**
+     * ProjectGrantController@destroy
+     *
+     * Soft delete a project grant and its versions
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteProjectGrantTest() throws ApiException {
+        Integer id = null;
+        DeleteApplications200Response response = api.deleteProjectGrant(id);
         // TODO: test validations
     }
 
@@ -77,6 +93,20 @@ public class ProjectGrantApiTest {
         Integer id = null;
         Boolean withRelated = null;
         CountUniqueFieldsCollections200Response response = api.fetchProjectGrant(id, withRelated);
+        // TODO: test validations
+    }
+
+    /**
+     * ProjectGrantController@update
+     *
+     * Replace project grant fields and create a new version
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateProjectGrantTest() throws ApiException {
+        Integer id = null;
+        CreateCancerTypeFilter201Response response = api.updateProjectGrant(id);
         // TODO: test validations
     }
 

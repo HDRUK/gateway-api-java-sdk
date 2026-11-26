@@ -14,9 +14,13 @@
 package uk.ac.hdruk.gatewayapi.api;
 
 import uk.ac.hdruk.gatewayapi.ApiException;
+import uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilter201Response;
+import uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilterRequest;
+import uk.ac.hdruk.gatewayapi.model.DeleteApplications200Response;
 import uk.ac.hdruk.gatewayapi.model.GetCancerTypeFilter200Response;
 import uk.ac.hdruk.gatewayapi.model.GetCancerTypeFilter404Response;
 import uk.ac.hdruk.gatewayapi.model.GetCancerTypeFilters200Response;
+import uk.ac.hdruk.gatewayapi.model.UpdateCancerTypeFilterRequest;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -32,6 +36,34 @@ import java.util.Map;
 public class CancerTypeFilterApiTest {
 
     private final CancerTypeFilterApi api = new CancerTypeFilterApi();
+
+    /**
+     * Create a cancer type filter
+     *
+     * Creates a cancer type filter. The level is derived from the parent.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void createCancerTypeFilterTest() throws ApiException {
+        CreateCancerTypeFilterRequest createCancerTypeFilterRequest = null;
+        CreateCancerTypeFilter201Response response = api.createCancerTypeFilter(createCancerTypeFilterRequest);
+        // TODO: test validations
+    }
+
+    /**
+     * Delete a cancer type filter
+     *
+     * Deletes the filter and all of its descendants.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteCancerTypeFilterTest() throws ApiException {
+        String filterId = null;
+        DeleteApplications200Response response = api.deleteCancerTypeFilter(filterId);
+        // TODO: test validations
+    }
 
     /**
      * Get a single cancer type filter
@@ -59,6 +91,21 @@ public class CancerTypeFilterApiTest {
         Integer parentId = null;
         Integer level = null;
         GetCancerTypeFilters200Response response = api.getCancerTypeFilters(parentId, level);
+        // TODO: test validations
+    }
+
+    /**
+     * Replace a cancer type filter
+     *
+     * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateCancerTypeFilterTest() throws ApiException {
+        String filterId = null;
+        UpdateCancerTypeFilterRequest updateCancerTypeFilterRequest = null;
+        CreateCancerTypeFilter201Response response = api.updateCancerTypeFilter(filterId, updateCancerTypeFilterRequest);
         // TODO: test validations
     }
 

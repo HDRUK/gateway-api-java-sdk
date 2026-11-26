@@ -28,7 +28,7 @@ import java.io.IOException;
 
 
 import uk.ac.hdruk.gatewayapi.model.CreateApplications500Response;
-import uk.ac.hdruk.gatewayapi.model.CreateWidget201Response;
+import uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilter201Response;
 import uk.ac.hdruk.gatewayapi.model.CreateWidget400Response;
 import uk.ac.hdruk.gatewayapi.model.CreateWidgetRequest;
 import uk.ac.hdruk.gatewayapi.model.DeleteApplications200Response;
@@ -170,7 +170,7 @@ public class WidgetsApi {
      * Creates a new widget for a given team
      * @param teamId Team ID the widget belongs to (required)
      * @param createWidgetRequest  (required)
-     * @return CreateWidget201Response
+     * @return CreateCancerTypeFilter201Response
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -181,8 +181,8 @@ public class WidgetsApi {
         <tr><td> 500 </td><td> Server error </td><td>  -  </td></tr>
      </table>
      */
-    public CreateWidget201Response createWidget(@javax.annotation.Nonnull Integer teamId, @javax.annotation.Nonnull CreateWidgetRequest createWidgetRequest) throws ApiException {
-        ApiResponse<CreateWidget201Response> localVarResp = createWidgetWithHttpInfo(teamId, createWidgetRequest);
+    public CreateCancerTypeFilter201Response createWidget(@javax.annotation.Nonnull Integer teamId, @javax.annotation.Nonnull CreateWidgetRequest createWidgetRequest) throws ApiException {
+        ApiResponse<CreateCancerTypeFilter201Response> localVarResp = createWidgetWithHttpInfo(teamId, createWidgetRequest);
         return localVarResp.getData();
     }
 
@@ -191,7 +191,7 @@ public class WidgetsApi {
      * Creates a new widget for a given team
      * @param teamId Team ID the widget belongs to (required)
      * @param createWidgetRequest  (required)
-     * @return ApiResponse&lt;CreateWidget201Response&gt;
+     * @return ApiResponse&lt;CreateCancerTypeFilter201Response&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -202,9 +202,9 @@ public class WidgetsApi {
         <tr><td> 500 </td><td> Server error </td><td>  -  </td></tr>
      </table>
      */
-    public ApiResponse<CreateWidget201Response> createWidgetWithHttpInfo(@javax.annotation.Nonnull Integer teamId, @javax.annotation.Nonnull CreateWidgetRequest createWidgetRequest) throws ApiException {
+    public ApiResponse<CreateCancerTypeFilter201Response> createWidgetWithHttpInfo(@javax.annotation.Nonnull Integer teamId, @javax.annotation.Nonnull CreateWidgetRequest createWidgetRequest) throws ApiException {
         okhttp3.Call localVarCall = createWidgetValidateBeforeCall(teamId, createWidgetRequest, null);
-        Type localVarReturnType = new TypeToken<CreateWidget201Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateCancerTypeFilter201Response>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -225,10 +225,10 @@ public class WidgetsApi {
         <tr><td> 500 </td><td> Server error </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWidgetAsync(@javax.annotation.Nonnull Integer teamId, @javax.annotation.Nonnull CreateWidgetRequest createWidgetRequest, final ApiCallback<CreateWidget201Response> _callback) throws ApiException {
+    public okhttp3.Call createWidgetAsync(@javax.annotation.Nonnull Integer teamId, @javax.annotation.Nonnull CreateWidgetRequest createWidgetRequest, final ApiCallback<CreateCancerTypeFilter201Response> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWidgetValidateBeforeCall(teamId, createWidgetRequest, _callback);
-        Type localVarReturnType = new TypeToken<CreateWidget201Response>(){}.getType();
+        Type localVarReturnType = new TypeToken<CreateCancerTypeFilter201Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

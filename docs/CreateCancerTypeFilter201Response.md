@@ -1,6 +1,6 @@
 
 
-# CreateWidget201Response
+# CreateCancerTypeFilter201Response
 
 
 ## Properties

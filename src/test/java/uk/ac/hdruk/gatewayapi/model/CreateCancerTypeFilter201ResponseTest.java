@@ -24,17 +24,17 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /**
- * Model tests for CreateWidget201Response
+ * Model tests for CreateCancerTypeFilter201Response
  */
-public class CreateWidget201ResponseTest {
-    private final CreateWidget201Response model = new CreateWidget201Response();
+public class CreateCancerTypeFilter201ResponseTest {
+    private final CreateCancerTypeFilter201Response model = new CreateCancerTypeFilter201Response();
 
     /**
-     * Model tests for CreateWidget201Response
+     * Model tests for CreateCancerTypeFilter201Response
      */
     @Test
-    public void testCreateWidget201Response() {
-        // TODO: test CreateWidget201Response
+    public void testCreateCancerTypeFilter201Response() {
+        // TODO: test CreateCancerTypeFilter201Response
     }
 
     /**

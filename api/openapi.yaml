@@ -491,7 +491,7 @@ paths:
       x-content-type: application/json
       x-accepts:
       - application/json
-  /api/v1/cancer-type-filters:
+  /api/v1/cancer_type_filters:
     get:
       description: Returns a hierarchical tree of cancer type filters
       operationId: getCancerTypeFilters
@@ -526,7 +526,65 @@ paths:
       - CancerTypeFilter
       x-accepts:
       - application/json
-  /api/v1/cancer-type-filters/{filter_id}:
+    post:
+      description: Creates a cancer type filter. The level is derived from the parent.
+      operationId: createCancerTypeFilter
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/createCancerTypeFilter_request"
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/createCancerTypeFilter_201_response"
+          description: Created
+        "400":
+          description: Invalid argument(s)
+        "401":
+          description: Unauthorized
+      security:
+      - bearerAuth: []
+      summary: Create a cancer type filter
+      tags:
+      - CancerTypeFilter
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+  /api/v1/cancer_type_filters/{filter_id}:
+    delete:
+      description: Deletes the filter and all of its descendants.
+      operationId: deleteCancerTypeFilter
+      parameters:
+      - example: '0_0_2_59'
+        explode: false
+        in: path
+        name: filter_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/delete_applications_200_response"
+          description: Success response
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+      security:
+      - bearerAuth: []
+      summary: Delete a cancer type filter
+      tags:
+      - CancerTypeFilter
+      x-accepts:
+      - application/json
     get:
       description: Returns a single cancer type filter with its children by filter_id
       operationId: getCancerTypeFilter
@@ -558,6 +616,46 @@ paths:
       summary: Get a single cancer type filter
       tags:
       - CancerTypeFilter
+      x-accepts:
+      - application/json
+    put:
+      description: Replaces all editable fields. Changing parent_id re-derives the
+        level of the filter and its descendants.
+      operationId: updateCancerTypeFilter
+      parameters:
+      - example: '0_0_2_59'
+        explode: false
+        in: path
+        name: filter_id
+        required: true
+        schema:
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/updateCancerTypeFilter_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/createCancerTypeFilter_201_response"
+          description: Success response
+        "400":
+          description: Invalid argument(s) or parent cycle
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+      security:
+      - bearerAuth: []
+      summary: Replace a cancer type filter
+      tags:
+      - CancerTypeFilter
+      x-content-type: application/json
       x-accepts:
       - application/json
   /api/v1/collections:
@@ -4277,6 +4375,31 @@ paths:
       x-accepts:
       - application/json
   /api/v1/project_grants/{id}:
+    delete:
+      description: Soft delete a project grant and its versions
+      operationId: delete_project_grant
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/delete_applications_200_response"
+          description: Success
+      security:
+      - bearerAuth: []
+      summary: ProjectGrantController@destroy
+      tags:
+      - Project Grant
+      x-accepts:
+      - application/json
     get:
       description: Get a single project grant
       operationId: fetch_project_grant
@@ -4304,6 +4427,31 @@ paths:
                 $ref: "#/components/schemas/count_unique_fields_collections_200_response"
           description: Success response
       summary: ProjectGrantController@show
+      tags:
+      - Project Grant
+      x-accepts:
+      - application/json
+    put:
+      description: Replace project grant fields and create a new version
+      operationId: update_project_grant
+      parameters:
+      - explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          type: integer
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/createCancerTypeFilter_201_response"
+          description: Success
+      security:
+      - bearerAuth: []
+      summary: ProjectGrantController@update
       tags:
       - Project Grant
       x-accepts:
@@ -6369,7 +6517,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/create_widget_201_response"
+                $ref: "#/components/schemas/createCancerTypeFilter_201_response"
           description: Widget created successfully
         "400":
           content:
@@ -11338,6 +11486,51 @@ components:
             $ref: "#/components/schemas/getCancerTypeFilters_200_response_data_inner"
           type: array
       type: object
+    createCancerTypeFilter_request:
+      properties:
+        filter_id:
+          example: '0_0_2_60'
+          type: string
+        label:
+          example: C50 Breast
+          type: string
+        description:
+          example: ""
+          nullable: true
+          type: string
+        category:
+          example: icdOTopography
+          nullable: true
+          type: string
+        primary_group:
+          example: cancer-type
+          nullable: true
+          type: string
+        count:
+          example: "0"
+          type: string
+        parent_id:
+          example: 3
+          nullable: true
+          type: integer
+        sort_order:
+          example: 0
+          type: integer
+      required:
+      - filter_id
+      - label
+      type: object
+    createCancerTypeFilter_201_response:
+      example:
+        message: success
+        data: "{}"
+      properties:
+        message:
+          example: success
+          type: string
+        data:
+          type: object
+      type: object
     getCancerTypeFilter_200_response:
       example:
         data:
@@ -11368,6 +11561,43 @@ components:
         message:
           example: Cancer type filter not found
           type: string
+      type: object
+    updateCancerTypeFilter_request:
+      properties:
+        filter_id:
+          example: '0_0_2_59'
+          type: string
+        label:
+          example: C50 Breast
+          type: string
+        description:
+          example: ""
+          nullable: true
+          type: string
+        category:
+          example: icdOTopography
+          nullable: true
+          type: string
+        primary_group:
+          example: cancer-type
+          nullable: true
+          type: string
+        count:
+          example: "0"
+          type: string
+        parent_id:
+          example: 3
+          nullable: true
+          type: integer
+        sort_order:
+          example: 0
+          type: integer
+      required:
+      - count
+      - filter_id
+      - label
+      - parent_id
+      - sort_order
       type: object
     fetch_all_collections_200_response:
       example:
@@ -17863,17 +18093,6 @@ components:
           type: array
       required:
       - widget_name
-      type: object
-    create_widget_201_response:
-      example:
-        message: success
-        data: "{}"
-      properties:
-        message:
-          example: success
-          type: string
-        data:
-          type: object
       type: object
     create_widget_400_response:
       example:

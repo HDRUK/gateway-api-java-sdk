@@ -107,6 +107,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateApplications200ResponseDataInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateApplications500Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateApplicationsRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilter201Response.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilterRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateCollectionsIntegrationsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateCollectionsIntegrationsRequestDatasetsInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateCollectionsRequest.CustomTypeAdapterFactory());
@@ -139,7 +141,6 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateToolsIntegrationsRequestPublicationsInner.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateToolsRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateToolsRequestCollectionsInner.CustomTypeAdapterFactory());
-        gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateWidget201Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateWidget400Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.CreateWidgetRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.DataAccessApplication.CustomTypeAdapterFactory());
@@ -322,6 +323,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.UpdateApplications200ResponseData.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.UpdateApplications404Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.UpdateApplicationsRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.UpdateCancerTypeFilterRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.UpdateCollectionsV2Request.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.UpdateDarIntegration200Response.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new uk.ac.hdruk.gatewayapi.model.UpdateDarIntegrationRequest.CustomTypeAdapterFactory());

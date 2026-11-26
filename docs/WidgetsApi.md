@@ -17,7 +17,7 @@ All URIs are relative to *http://localhost*
 
 <a id="createWidget"></a>
 # **createWidget**
-> CreateWidget201Response createWidget(teamId, createWidgetRequest)
+> CreateCancerTypeFilter201Response createWidget(teamId, createWidgetRequest)
 
 Create a new widget
 
@@ -46,7 +46,7 @@ public class Example {
     Integer teamId = 5; // Integer | Team ID the widget belongs to
     CreateWidgetRequest createWidgetRequest = new CreateWidgetRequest(); // CreateWidgetRequest | 
     try {
-      CreateWidget201Response result = apiInstance.createWidget(teamId, createWidgetRequest);
+      CreateCancerTypeFilter201Response result = apiInstance.createWidget(teamId, createWidgetRequest);
       System.out.println(result);
     } catch (ApiException e) {
       System.err.println("Exception when calling WidgetsApi#createWidget");
@@ -68,7 +68,7 @@ public class Example {
 
 ### Return type
 
-[**CreateWidget201Response**](CreateWidget201Response.md)
+[**CreateCancerTypeFilter201Response**](CreateCancerTypeFilter201Response.md)
 
 ### Authorization
 

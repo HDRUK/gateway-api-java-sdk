@@ -46,10 +46,10 @@ import java.util.Set;
 import uk.ac.hdruk.gatewayapi.JSON;
 
 /**
- * CreateWidget201Response
+ * CreateCancerTypeFilter201Response
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-19T11:27:29.235601601Z[Etc/UTC]", comments = "Generator version: 7.24.0")
-public class CreateWidget201Response {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-26T09:24:59.600667446Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+public class CreateCancerTypeFilter201Response {
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   @javax.annotation.Nullable
@@ -60,10 +60,10 @@ public class CreateWidget201Response {
   @javax.annotation.Nullable
   private Object data;
 
-  public CreateWidget201Response() {
+  public CreateCancerTypeFilter201Response() {
   }
 
-  public CreateWidget201Response message(@javax.annotation.Nullable String message) {
+  public CreateCancerTypeFilter201Response message(@javax.annotation.Nullable String message) {
     this.message = message;
     return this;
   }
@@ -82,7 +82,7 @@ public class CreateWidget201Response {
   }
 
 
-  public CreateWidget201Response data(@javax.annotation.Nullable Object data) {
+  public CreateCancerTypeFilter201Response data(@javax.annotation.Nullable Object data) {
     this.data = data;
     return this;
   }
@@ -110,9 +110,9 @@ public class CreateWidget201Response {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    CreateWidget201Response createWidget201Response = (CreateWidget201Response) o;
-    return Objects.equals(this.message, createWidget201Response.message) &&
-        Objects.equals(this.data, createWidget201Response.data);
+    CreateCancerTypeFilter201Response createCancerTypeFilter201Response = (CreateCancerTypeFilter201Response) o;
+    return Objects.equals(this.message, createCancerTypeFilter201Response.message) &&
+        Objects.equals(this.data, createCancerTypeFilter201Response.data);
   }
 
   @Override
@@ -123,7 +123,7 @@ public class CreateWidget201Response {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class CreateWidget201Response {\n");
+    sb.append("class CreateCancerTypeFilter201Response {\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("}");
@@ -154,20 +154,20 @@ public class CreateWidget201Response {
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to CreateWidget201Response
+   * @throws IOException if the JSON Element is invalid with respect to CreateCancerTypeFilter201Response
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!CreateWidget201Response.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in CreateWidget201Response is not found in the empty JSON string", CreateWidget201Response.openapiRequiredFields.toString()));
+        if (!CreateCancerTypeFilter201Response.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in CreateCancerTypeFilter201Response is not found in the empty JSON string", CreateCancerTypeFilter201Response.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!CreateWidget201Response.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `CreateWidget201Response` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!CreateCancerTypeFilter201Response.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `CreateCancerTypeFilter201Response` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
@@ -180,22 +180,22 @@ public class CreateWidget201Response {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CreateWidget201Response.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'CreateWidget201Response' and its subtypes
+       if (!CreateCancerTypeFilter201Response.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'CreateCancerTypeFilter201Response' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<CreateWidget201Response> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(CreateWidget201Response.class));
+       final TypeAdapter<CreateCancerTypeFilter201Response> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(CreateCancerTypeFilter201Response.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<CreateWidget201Response>() {
+       return (TypeAdapter<T>) new TypeAdapter<CreateCancerTypeFilter201Response>() {
            @Override
-           public void write(JsonWriter out, CreateWidget201Response value) throws IOException {
+           public void write(JsonWriter out, CreateCancerTypeFilter201Response value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public CreateWidget201Response read(JsonReader in) throws IOException {
+           public CreateCancerTypeFilter201Response read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -206,18 +206,18 @@ public class CreateWidget201Response {
   }
 
   /**
-   * Create an instance of CreateWidget201Response given an JSON string
+   * Create an instance of CreateCancerTypeFilter201Response given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of CreateWidget201Response
-   * @throws IOException if the JSON string is invalid with respect to CreateWidget201Response
+   * @return An instance of CreateCancerTypeFilter201Response
+   * @throws IOException if the JSON string is invalid with respect to CreateCancerTypeFilter201Response
    */
-  public static CreateWidget201Response fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, CreateWidget201Response.class);
+  public static CreateCancerTypeFilter201Response fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, CreateCancerTypeFilter201Response.class);
   }
 
   /**
-   * Convert an instance of CreateWidget201Response to an JSON string
+   * Convert an instance of CreateCancerTypeFilter201Response to an JSON string
    *
    * @return JSON string
    */

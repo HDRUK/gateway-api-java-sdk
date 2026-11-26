@@ -27,9 +27,13 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilter201Response;
+import uk.ac.hdruk.gatewayapi.model.CreateCancerTypeFilterRequest;
+import uk.ac.hdruk.gatewayapi.model.DeleteApplications200Response;
 import uk.ac.hdruk.gatewayapi.model.GetCancerTypeFilter200Response;
 import uk.ac.hdruk.gatewayapi.model.GetCancerTypeFilter404Response;
 import uk.ac.hdruk.gatewayapi.model.GetCancerTypeFilters200Response;
+import uk.ac.hdruk.gatewayapi.model.UpdateCancerTypeFilterRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -75,6 +79,276 @@ public class CancerTypeFilterApi {
     }
 
     /**
+     * Build call for createCancerTypeFilter
+     * @param createCancerTypeFilterRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCancerTypeFilterCall(@javax.annotation.Nonnull CreateCancerTypeFilterRequest createCancerTypeFilterRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createCancerTypeFilterRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/cancer_type_filters";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createCancerTypeFilterValidateBeforeCall(@javax.annotation.Nonnull CreateCancerTypeFilterRequest createCancerTypeFilterRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'createCancerTypeFilterRequest' is set
+        if (createCancerTypeFilterRequest == null) {
+            throw new ApiException("Missing the required parameter 'createCancerTypeFilterRequest' when calling createCancerTypeFilter(Async)");
+        }
+
+        return createCancerTypeFilterCall(createCancerTypeFilterRequest, _callback);
+
+    }
+
+    /**
+     * Create a cancer type filter
+     * Creates a cancer type filter. The level is derived from the parent.
+     * @param createCancerTypeFilterRequest  (required)
+     * @return CreateCancerTypeFilter201Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public CreateCancerTypeFilter201Response createCancerTypeFilter(@javax.annotation.Nonnull CreateCancerTypeFilterRequest createCancerTypeFilterRequest) throws ApiException {
+        ApiResponse<CreateCancerTypeFilter201Response> localVarResp = createCancerTypeFilterWithHttpInfo(createCancerTypeFilterRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a cancer type filter
+     * Creates a cancer type filter. The level is derived from the parent.
+     * @param createCancerTypeFilterRequest  (required)
+     * @return ApiResponse&lt;CreateCancerTypeFilter201Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CreateCancerTypeFilter201Response> createCancerTypeFilterWithHttpInfo(@javax.annotation.Nonnull CreateCancerTypeFilterRequest createCancerTypeFilterRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCancerTypeFilterValidateBeforeCall(createCancerTypeFilterRequest, null);
+        Type localVarReturnType = new TypeToken<CreateCancerTypeFilter201Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a cancer type filter (asynchronously)
+     * Creates a cancer type filter. The level is derived from the parent.
+     * @param createCancerTypeFilterRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> Created </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCancerTypeFilterAsync(@javax.annotation.Nonnull CreateCancerTypeFilterRequest createCancerTypeFilterRequest, final ApiCallback<CreateCancerTypeFilter201Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCancerTypeFilterValidateBeforeCall(createCancerTypeFilterRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateCancerTypeFilter201Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for deleteCancerTypeFilter
+     * @param filterId  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteCancerTypeFilterCall(@javax.annotation.Nonnull String filterId, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/cancer_type_filters/{filter_id}"
+            .replace("{" + "filter_id" + "}", localVarApiClient.escapeString(filterId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "DELETE", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call deleteCancerTypeFilterValidateBeforeCall(@javax.annotation.Nonnull String filterId, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'filterId' is set
+        if (filterId == null) {
+            throw new ApiException("Missing the required parameter 'filterId' when calling deleteCancerTypeFilter(Async)");
+        }
+
+        return deleteCancerTypeFilterCall(filterId, _callback);
+
+    }
+
+    /**
+     * Delete a cancer type filter
+     * Deletes the filter and all of its descendants.
+     * @param filterId  (required)
+     * @return DeleteApplications200Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public DeleteApplications200Response deleteCancerTypeFilter(@javax.annotation.Nonnull String filterId) throws ApiException {
+        ApiResponse<DeleteApplications200Response> localVarResp = deleteCancerTypeFilterWithHttpInfo(filterId);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Delete a cancer type filter
+     * Deletes the filter and all of its descendants.
+     * @param filterId  (required)
+     * @return ApiResponse&lt;DeleteApplications200Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<DeleteApplications200Response> deleteCancerTypeFilterWithHttpInfo(@javax.annotation.Nonnull String filterId) throws ApiException {
+        okhttp3.Call localVarCall = deleteCancerTypeFilterValidateBeforeCall(filterId, null);
+        Type localVarReturnType = new TypeToken<DeleteApplications200Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Delete a cancer type filter (asynchronously)
+     * Deletes the filter and all of its descendants.
+     * @param filterId  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call deleteCancerTypeFilterAsync(@javax.annotation.Nonnull String filterId, final ApiCallback<DeleteApplications200Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = deleteCancerTypeFilterValidateBeforeCall(filterId, _callback);
+        Type localVarReturnType = new TypeToken<DeleteApplications200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getCancerTypeFilter
      * @param filterId Filter ID (e.g., 0_0, 0_0_2_59) (required)
      * @param _callback Callback for upload/download progress
@@ -105,7 +379,7 @@ public class CancerTypeFilterApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/api/v1/cancer-type-filters/{filter_id}"
+        String localVarPath = "/api/v1/cancer_type_filters/{filter_id}"
             .replace("{" + "filter_id" + "}", localVarApiClient.escapeString(filterId.toString()));
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
@@ -236,7 +510,7 @@ public class CancerTypeFilterApi {
         Object localVarPostBody = null;
 
         // create path and map variables
-        String localVarPath = "/api/v1/cancer-type-filters";
+        String localVarPath = "/api/v1/cancer_type_filters";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -335,6 +609,155 @@ public class CancerTypeFilterApi {
 
         okhttp3.Call localVarCall = getCancerTypeFiltersValidateBeforeCall(parentId, level, _callback);
         Type localVarReturnType = new TypeToken<GetCancerTypeFilters200Response>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for updateCancerTypeFilter
+     * @param filterId  (required)
+     * @param updateCancerTypeFilterRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) or parent cycle </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateCancerTypeFilterCall(@javax.annotation.Nonnull String filterId, @javax.annotation.Nonnull UpdateCancerTypeFilterRequest updateCancerTypeFilterRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = updateCancerTypeFilterRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/v1/cancer_type_filters/{filter_id}"
+            .replace("{" + "filter_id" + "}", localVarApiClient.escapeString(filterId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "bearerAuth" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call updateCancerTypeFilterValidateBeforeCall(@javax.annotation.Nonnull String filterId, @javax.annotation.Nonnull UpdateCancerTypeFilterRequest updateCancerTypeFilterRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'filterId' is set
+        if (filterId == null) {
+            throw new ApiException("Missing the required parameter 'filterId' when calling updateCancerTypeFilter(Async)");
+        }
+
+        // verify the required parameter 'updateCancerTypeFilterRequest' is set
+        if (updateCancerTypeFilterRequest == null) {
+            throw new ApiException("Missing the required parameter 'updateCancerTypeFilterRequest' when calling updateCancerTypeFilter(Async)");
+        }
+
+        return updateCancerTypeFilterCall(filterId, updateCancerTypeFilterRequest, _callback);
+
+    }
+
+    /**
+     * Replace a cancer type filter
+     * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+     * @param filterId  (required)
+     * @param updateCancerTypeFilterRequest  (required)
+     * @return CreateCancerTypeFilter201Response
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) or parent cycle </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public CreateCancerTypeFilter201Response updateCancerTypeFilter(@javax.annotation.Nonnull String filterId, @javax.annotation.Nonnull UpdateCancerTypeFilterRequest updateCancerTypeFilterRequest) throws ApiException {
+        ApiResponse<CreateCancerTypeFilter201Response> localVarResp = updateCancerTypeFilterWithHttpInfo(filterId, updateCancerTypeFilterRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Replace a cancer type filter
+     * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+     * @param filterId  (required)
+     * @param updateCancerTypeFilterRequest  (required)
+     * @return ApiResponse&lt;CreateCancerTypeFilter201Response&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) or parent cycle </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public ApiResponse<CreateCancerTypeFilter201Response> updateCancerTypeFilterWithHttpInfo(@javax.annotation.Nonnull String filterId, @javax.annotation.Nonnull UpdateCancerTypeFilterRequest updateCancerTypeFilterRequest) throws ApiException {
+        okhttp3.Call localVarCall = updateCancerTypeFilterValidateBeforeCall(filterId, updateCancerTypeFilterRequest, null);
+        Type localVarReturnType = new TypeToken<CreateCancerTypeFilter201Response>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Replace a cancer type filter (asynchronously)
+     * Replaces all editable fields. Changing parent_id re-derives the level of the filter and its descendants.
+     * @param filterId  (required)
+     * @param updateCancerTypeFilterRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Success response </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> Invalid argument(s) or parent cycle </td><td>  -  </td></tr>
+        <tr><td> 401 </td><td> Unauthorized </td><td>  -  </td></tr>
+        <tr><td> 404 </td><td> Not found </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call updateCancerTypeFilterAsync(@javax.annotation.Nonnull String filterId, @javax.annotation.Nonnull UpdateCancerTypeFilterRequest updateCancerTypeFilterRequest, final ApiCallback<CreateCancerTypeFilter201Response> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = updateCancerTypeFilterValidateBeforeCall(filterId, updateCancerTypeFilterRequest, _callback);
+        Type localVarReturnType = new TypeToken<CreateCancerTypeFilter201Response>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
