@@ -48,7 +48,7 @@ import uk.ac.hdruk.gatewayapi.JSON;
 /**
  * UpdateTeamDarApplicationRequest
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-26T09:24:59.600667446Z[Etc/UTC]", comments = "Generator version: 7.24.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-03T17:14:35.503135479Z[Etc/UTC]", comments = "Generator version: 7.24.0")
 public class UpdateTeamDarApplicationRequest {
   public static final String SERIALIZED_NAME_SUBMISSION_STATUS = "submission_status";
   @SerializedName(SERIALIZED_NAME_SUBMISSION_STATUS)
